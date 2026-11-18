@@ -199,11 +199,35 @@ input.input-invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(18
 /* ---------- impressão ---------- */
 @media print {
   @page { margin: .8cm; }
-  body { background: #fff; }
+  body { background: #fff; font-size: .82rem; }
   .topbar, .hero, .footer, .btn-row, .no-print { display: none !important; }
   main { width: auto; margin: 0; max-width: none; padding: 0; }
-  .grid-container { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card { box-shadow: none; border: 1px solid #cbd5e1; padding: 14px; break-inside: avoid; }
+  .grid-container { grid-template-columns: .8fr 1.2fr; gap: 8px; align-items: start; }
+  .card { box-shadow: none; border: 1px solid #cbd5e1; padding: 10px 12px; break-inside: avoid; }
+  .card-header { margin-bottom: 8px; padding-bottom: 6px; }
+  .card-header h2 { font-size: .88rem; }
+  .form-group { margin-bottom: 7px; }
+  label { font-size: .7rem; margin-bottom: 3px; }
+  input[type=text], select { min-height: 28px; padding: 3px 9px 3px 34px; font-size: .74rem; }
+  select { padding-left: 9px; }
+  .input-prefix { left: 9px; font-size: .74rem; }
+  .hint { font-size: .62rem; margin-top: 3px; }
+  .check-row { font-size: .7rem; }
+  .avisos { margin-bottom: 8px; }
+  .aviso { padding: 5px 9px; font-size: .72rem; margin-bottom: 5px; }
+  .rec-box { padding: 9px 10px; margin-bottom: 8px; }
+  .rec-tag { font-size: .6rem; margin-bottom: 2px; }
+  .rec-title { font-size: 1rem; margin-bottom: 2px; }
+  .rec-desc { font-size: .72rem; }
+  .metrics-table { margin-top: 4px; }
+  .metrics-table th, .metrics-table td { padding: 3px 6px; font-size: .72rem; }
+  .metrics-table th { font-size: .6rem; }
+  .section-title { font-size: .74rem; margin: 9px 0 4px; }
+  .memoria { font-size: .67rem; line-height: 1.4; padding: 7px 9px; margin-top: 5px; }
+  .rep-table { font-size: .67rem; margin-top: 4px; }
+  .rep-table th, .rep-table td { padding: 2px 5px; }
+  .rep-table th { font-size: .58rem; }
+  .rep-table + .hint { font-size: .58rem; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
