@@ -3,14 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Calculadora do Fator R e do DAS do Simples Nacional: compare Anexo III e Anexo V, calcule a alíquota efetiva e veja a repartição por tributo.">
+<link rel="canonical" href="https://silvioalbqrq.github.io/fator-r/">
+<meta name="theme-color" content="#0b1f3a">
 <title>Calculadora Fator R - Simples Nacional | Anexo III vs Anexo V</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#calculadora">Ir para a calculadora</a>
 <header class="topbar no-print">
 <div class="wrap topbar-inner">
 <a class="brand" href="#calculadora">
@@ -44,33 +48,35 @@
 <main id="calculadora">
 <div class="grid-container">
 <div class="card">
+<form id="parametros" onsubmit="event.preventDefault()">
 <div class="card-header"><h2>Parâmetros de Apuração Mensal</h2></div>
 <div class="form-group"><label for="tipoEmpresa">Tempo de Atividade da Empresa</label>
-<select id="tipoEmpresa" onchange="toggleCamposEspeciais()">
+<select id="tipoEmpresa" name="tipoEmpresa" onchange="toggleCamposEspeciais()">
 <option value="normal" selected>Empresa com 13 meses ou mais de atividade</option>
 <option value="inicio">Mês de início de atividades (1º mês)</option>
 <option value="proporcional">Empresa com menos de 13 meses de atividade (Anualizada)</option>
 </select>
 <div class="hint">Define a regra do Fator R (Art. 26) e proporção de RBT12/Folha12 (Art. 22).</div></div>
 <div class="form-group" id="groupMeses" style="display:none"><label for="mesesAtividade">Meses em Atividade (2 a 12)</label>
-<input type="text" id="mesesAtividade" value="6" inputmode="numeric" autocomplete="off" oninput="validateMeses(this);calculate();">
-<div class="hint">RBT12 = (soma receitas / meses) × 12.</div></div>
+<input type="text" id="mesesAtividade" name="mesesAtividade" value="6" inputmode="numeric" autocomplete="off" maxlength="2" pattern="[2-9]|1[0-2]" required aria-describedby="mesesHint" oninput="calculate()">
+<div class="error-msg" id="mesesError">Informe um número de meses entre 2 e 12.</div>
+<div class="hint" id="mesesHint">RBT12 = (soma receitas / meses) × 12.</div></div>
 <div class="form-group" id="groupRbt12"><label for="rbt12" id="labelRbt12">Receita Bruta Acumulada (RBT12)</label>
-<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="rbt12" value="227.786,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
+<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="rbt12" name="rbt12" value="227.786,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
 <div class="hint" id="hintRbt12">Faturamento bruto dos últimos 12 meses anteriores ao PA.</div></div>
 <div class="form-group" id="groupFolha12"><label for="folha12" id="labelFolha12">Folha de Pagamento Acumulada (Folha 12)</label>
-<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="folha12" value="65.000,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
+<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="folha12" name="folha12" value="65.000,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
 <div class="hint" id="hintFolha12">Salários, pró-labore e encargos nos últimos 12 meses.</div></div>
 <div class="form-group"><label for="recSemIss">Receita do Mês SEM Retenção de ISS (RPAr)</label>
-<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="recSemIss" value="15.000,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div></div>
+<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="recSemIss" name="recSemIss" value="15.000,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div></div>
 <div class="form-group"><label for="recComIss">Receita do Mês COM Retenção de ISS</label>
-<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="recComIss" value="0,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
+<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="recComIss" name="recComIss" value="0,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
 <div class="hint">Com retenção, o ISS não vai no DAS (Art. 27 Res. 140).</div></div>
 <div class="form-group" id="groupFspa" style="display:none"><label for="fspa">Folha do Mês Atual (FSPA)</label>
-<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="fspa" value="0,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
+<div class="input-wrapper"><span class="input-prefix">R$</span><input type="text" id="fspa" name="fspa" value="0,00" inputmode="decimal" autocomplete="off" oninput="formatAndCalculate(this)"></div>
 <div class="hint">Art. 26, § 6º.</div></div>
-<div class="form-group"><label class="check-row"><input type="checkbox" id="issOverrideChk" onchange="calculate()"> <span>Usar ISS municipal efetivo próprio (em vez do % da tabela) para a parcela COM retenção</span></label>
-<div class="input-wrapper" id="issOverrideWrap" style="display:none;margin-top:8px"><span class="input-prefix">%</span><input type="text" id="issOverride" value="5,00" inputmode="decimal" style="padding-left:42px" oninput="formatPct(this)"></div>
+<div class="form-group"><label class="check-row"><input type="checkbox" id="issOverrideChk" name="issOverrideChk"> <span>Usar ISS municipal efetivo próprio (em vez do % da tabela) para a parcela COM retenção</span></label>
+<div class="input-wrapper" id="issOverrideWrap" style="display:none;margin-top:8px"><span class="input-prefix">%</span><input type="text" id="issOverride" name="issOverride" value="5,00" inputmode="decimal" style="padding-left:42px" oninput="formatPct(this)"></div>
 <div class="hint">Limite legal 2%–5% (LC 116/2003). Se marcado, DAS com retenção = RPA × (aliqEfetiva − ISSmunicipal). Útil quando o tomador reteve por alíquota diferente.</div></div>
 <div class="btn-row no-print">
 <button type="button" class="btn btn-secondary" onclick="limparCampos()">Limpar</button>
@@ -80,6 +86,8 @@
 <button type="button" class="btn btn-ghost" onclick="exportCSV()">Exportar CSV</button>
 <button type="button" class="btn btn-ghost" onclick="copiarResumo()">Copiar resumo</button>
 </div>
+<p class="acao-status no-print" id="acaoStatus" role="status"></p>
+</form>
 </div>
 <div class="card">
 <div class="card-header"><h2>Diagnóstico e Cálculo do DAS Oficial</h2></div>
@@ -125,7 +133,6 @@
 <div>
 <strong>Apoio</strong>
 <p>Pix: <code class="donate-code" id="pix-chave" data-full="8eea81fc-cb40-4150-91fa-6ca829ada37f" title="8eea81fc-cb40-4150-91fa-6ca829ada37f">8eea81fc…da37f</code> <button class="btn-outline-l" data-copy="pix-chave" type="button">Copiar</button><br><small><a href="#" data-reveal="pix-chave" class="reveal-link">ver chave completa</a></small></p>
-<p>Lightning: <code class="donate-code" id="ln-address" data-full="lnbc1p4tt3ccpp5fntekr0ya4r4zd6durklrznte0zsg5jv3zcv83sss4u4efd8d7gsdqqcqzzsxqrrsssp5xg8m0ydtzqprnym2ruqp4260au726czc86p5y2mpl575mp8avdcs9qxpqysgqsjawffjrlkwpa77wf9zvsjx99z833h0dvjqjh0nxqph75rrkghrhzrfwdhj0fqt57l0nwl69c2sgutmm40mgzhkmqy9dpzcje69u09qpaewhvg" title="Invoice única — clique em copiar">lnbc1p4…paewhvg (invoice única)</code> <button class="btn-outline-l" data-copy="ln-address" type="button">Copiar</button><br><small><a href="#" data-reveal="ln-address" class="reveal-link">ver invoice completa</a></small></p>
 </div>
 </div>
 <div class="wrap footer-base"><small>© 2026 Calculadora Fator R &amp; DAS · Bases: LC 123/2006, LC 214/2025 · Ferramenta educacional.</small><br><span class="status" id="selfTestStatus">Verificando autoteste…</span></div>
@@ -152,8 +159,7 @@ function formatCurrency(v){return v.toLocaleString("pt-BR",{minimumFractionDigit
 function formatPctInput(v){return (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function formatAndCalculate(i){let v=i.value.replace(/\D/g,"");if(v==="")v="0";i.value=formatCurrency(parseFloat(v)/100);calculate()}
 function formatPct(el){const raw=el.value.replace(/[^\d,.\-]/g,"");const num=parseCurrency(raw)/100;let pct=num>1?num/100:num;if(pct>1)pct=1;if(pct<0)pct=0;el.value=formatPctInput(pct);calculate()}
-function limparCampos(){document.getElementById("tipoEmpresa").value="normal";["rbt12","folha12","recSemIss","recComIss","fspa"].forEach(id=>document.getElementById(id).value="0,00");document.getElementById("mesesAtividade").value="6";document.getElementById("issOverrideChk").checked=false;document.getElementById("issOverride").value="5,00";validateMeses(document.getElementById("mesesAtividade"));toggleCamposEspeciais()}
-function validateMeses(input){const v=parseInt(String(input.value).replace(/\D/g,""),10);input.classList.toggle("input-invalid",!(v>=2&&v<=12))}
+function limparCampos(){document.getElementById("tipoEmpresa").value="normal";["rbt12","folha12","recSemIss","recComIss","fspa"].forEach(id=>document.getElementById(id).value="0,00");document.getElementById("mesesAtividade").value="6";document.getElementById("issOverrideChk").checked=false;document.getElementById("issOverride").value="5,00";toggleCamposEspeciais()}
 function getAnexoData(t,r){for(const l of t){if(r<=l.ate)return l}return t[t.length-1]}
 function getFaixa(t,r){return getAnexoData(t,r).faixa}
 function calcularAliquotaEfetiva(t,r){const l=getAnexoData(t,r);if(r>0)return Math.max(((r*l.aliq)-l.deducao)/r,0);return l.aliq}
@@ -164,6 +170,7 @@ function toggleCamposEspeciais(){const tipo=document.getElementById("tipoEmpresa
 if(tipo==="inicio"){gM.style.display="none";gR.style.display="none";gF.style.display="none";gS.style.display="block"}
 else if(tipo==="proporcional"){gM.style.display="block";gR.style.display="block";gF.style.display="block";gS.style.display="none";lR.innerText="Soma das Receitas Acumuladas nos Meses Anteriores";hR.innerText="Soma do faturamento dos meses em atividade antes do PA.";lF.innerText="Soma das Folhas Acumuladas nos Meses Anteriores";hF.innerText="Soma da massa salarial/pró-labore dos meses em atividade."}
 else{gM.style.display="none";gR.style.display="block";gF.style.display="block";gS.style.display="none";lR.innerText="Receita Bruta Acumulada (RBT12)";hR.innerText="Faturamento bruto dos últimos 12 meses anteriores ao PA.";lF.innerText="Folha de Pagamento Acumulada (Folha 12)";hF.innerText="Salários, pró-labore e encargos nos últimos 12 meses."}
+document.getElementById("mesesAtividade").required=tipo==="proporcional";
 document.getElementById("issOverrideWrap").style.display=document.getElementById("issOverrideChk").checked?"flex":"none";
 calculate()}
 document.getElementById("issOverrideChk").addEventListener("change",()=>{document.getElementById("issOverrideWrap").style.display=document.getElementById("issOverrideChk").checked?"flex":"none";calculate()});
@@ -225,10 +232,11 @@ document.getElementById("repBody").innerHTML=html;
 function useIssOverrideParaRep(){return document.getElementById("issOverrideChk").checked}
 function renderAvisos(avisos){const c=document.getElementById("avisos");if(!avisos.length){c.innerHTML='<div class="aviso aviso-ok"><span class="icone">OK</span><span>Nenhum alerta: dados consistentes.</span></div>';return}c.innerHTML=avisos.map(a=>'<div class="aviso aviso-'+a.tipo+'"><span class="icone">'+(a.tipo==="error"?"X":a.tipo==="warn"?"!":"i")+"</span><span>"+a.msg+"</span></div>").join("")}
 function getInputsQS(){const p=new URLSearchParams(location.search);if(!p.get("rbt12")&&!p.get("tipo"))return null;return{tipo:p.get("tipo")||"normal",meses:p.get("meses")||"6",rbt12:p.get("rbt12"),folha12:p.get("folha12"),recSemIss:p.get("recSem"),recComIss:p.get("recCom"),fspa:p.get("fspa"),issChk:p.get("issChk")==="1",issVal:p.get("issVal")}}
-function applyInputs(o){if(!o)return;if(o.tipo)document.getElementById("tipoEmpresa").value=o.tipo;if(o.meses)document.getElementById("mesesAtividade").value=o.meses;const set=(id,v)=>{if(v==null)return;try{const n=parseFloat(String(v).replace(",","."));document.getElementById(id).value=formatCurrency(isNaN(n)?parseCurrency(v):n)}catch(e){}};set("rbt12",o.rbt12);set("folha12",o.folha12);set("recSemIss",o.recSemIss);set("recComIss",o.recComIss);set("fspa",o.fspa);document.getElementById("issOverrideChk").checked=!!o.issChk;if(o.issVal){try{document.getElementById("issOverride").value=formatPctInput(Math.min(Math.max(parseFloat(String(o.issVal).replace(",","."))/100||parsePct(o.issVal),0),.05))}catch(e){}}}
-function copiarLink(){calculate();const q=new URLSearchParams({tipo:document.getElementById("tipoEmpresa").value,meses:document.getElementById("mesesAtividade").value.replace(/\D/g,"")||"6",rbt12:parseCurrency(document.getElementById("rbt12").value).toFixed(2),folha12:parseCurrency(document.getElementById("folha12").value).toFixed(2),recSem:parseCurrency(document.getElementById("recSemIss").value).toFixed(2),recCom:parseCurrency(document.getElementById("recComIss").value).toFixed(2),fspa:parseCurrency(document.getElementById("fspa").value).toFixed(2),issChk:document.getElementById("issOverrideChk").checked?"1":"0",issVal:(parsePct(document.getElementById("issOverride").value)*100).toFixed(2)});const url=location.origin+location.pathname+"?"+q.toString();(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>alert("Link copiado:\n"+url)).catch(()=>prompt("Copie o link:",url))}
-function exportCSV(){if(!LAST)return;const L=LAST;const rows=[["campo","valor"],["versao_tabelas",TABELAS_VERSAO],["tipo",L.tipo],["rbt12_calc",L.rbt12Calc.toFixed(2)],["folha12_calc",L.folha12Calc.toFixed(2)],["fatorR_pct",L.fatorR.toFixed(4)],["anexo",L.isA3?"III":"V"],["faixa",L.faixa],["aliq_efetiva",L.aliqEfetiva.toFixed(6)],["aliq_com_iss",L.aliqComIss.toFixed(6)],["rec_sem",parseCurrency(L.recSemIss).toFixed(2)],["rec_com",parseCurrency(L.recComIss).toFixed(2)],["das_total",L.total.toFixed(2)]];const csv=rows.map(r=>r.join(";")).join("\n");const b=new Blob(["\ufeff"+csv],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fator-r-das.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function copiarResumo(){if(!LAST)return;const t="Fator R "+LAST.fatorR.toFixed(2).replace(".",",")+"% → Anexo "+(LAST.isA3?"III":"V")+" Faixa "+LAST.faixa+" | Efetiva "+(LAST.aliqEfetiva*100).toFixed(5).replace(".",",")+"% | DAS R$ "+formatCurrency(LAST.total)+" | RBT12 R$ "+formatCurrency(LAST.rbt12Calc);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert("Resumo copiado")).catch(()=>prompt("Copie:",t))}
+function applyInputs(o){if(!o)return;if(["normal","inicio","proporcional"].includes(o.tipo))document.getElementById("tipoEmpresa").value=o.tipo;if(o.meses)document.getElementById("mesesAtividade").value=String(Math.min(Math.max(parseInt(String(o.meses).replace(/\D/g,""),10)||6,2),12));const set=(id,v)=>{if(v==null)return;document.getElementById(id).value=formatCurrency(Math.max(parseCurrency(v),0))};set("rbt12",o.rbt12);set("folha12",o.folha12);set("recSemIss",o.recSemIss);set("recComIss",o.recComIss);set("fspa",o.fspa);document.getElementById("issOverrideChk").checked=!!o.issChk;if(o.issVal){try{document.getElementById("issOverride").value=formatPctInput(Math.min(Math.max(parseFloat(String(o.issVal).replace(",","."))/100||parsePct(o.issVal),0),.05))}catch(e){}}}
+function setStatus(msg){const el=document.getElementById("acaoStatus");if(el)el.textContent=msg}
+function copiarLink(){calculate();const q=new URLSearchParams({tipo:document.getElementById("tipoEmpresa").value,meses:document.getElementById("mesesAtividade").value.replace(/\D/g,"")||"6",rbt12:parseCurrency(document.getElementById("rbt12").value).toFixed(2),folha12:parseCurrency(document.getElementById("folha12").value).toFixed(2),recSem:parseCurrency(document.getElementById("recSemIss").value).toFixed(2),recCom:parseCurrency(document.getElementById("recComIss").value).toFixed(2),fspa:parseCurrency(document.getElementById("fspa").value).toFixed(2),issChk:document.getElementById("issOverrideChk").checked?"1":"0",issVal:(parsePct(document.getElementById("issOverride").value)*100).toFixed(2)});const url=location.origin+location.pathname+"?"+q.toString();(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>setStatus("Link copiado para a área de transferência.")).catch(()=>setStatus("Não foi possível copiar automaticamente. Copie o link: "+url))}
+function exportCSV(){if(!LAST)return;const L=LAST;const rows=[["campo","valor"],["versao_tabelas",TABELAS_VERSAO],["tipo",L.tipo],["rbt12_calc",L.rbt12Calc.toFixed(2)],["folha12_calc",L.folha12Calc.toFixed(2)],["fatorR_pct",L.fatorR.toFixed(4)],["anexo",L.isA3?"III":"V"],["faixa",L.faixa],["aliq_efetiva",L.aliqEfetiva.toFixed(6)],["aliq_com_iss",L.aliqComIss.toFixed(6)],["rec_sem",parseCurrency(L.recSemIss).toFixed(2)],["rec_com",parseCurrency(L.recComIss).toFixed(2)],["das_total",L.total.toFixed(2)]];const csv=rows.map(r=>r.join(";")).join("\n");const b=new Blob(["\ufeff"+csv],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fator-r-das.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function copiarResumo(){if(!LAST)return;const t="Fator R "+LAST.fatorR.toFixed(2).replace(".",",")+"% → Anexo "+(LAST.isA3?"III":"V")+" Faixa "+LAST.faixa+" | Efetiva "+(LAST.aliqEfetiva*100).toFixed(5).replace(".",",")+"% | DAS R$ "+formatCurrency(LAST.total)+" | RBT12 R$ "+formatCurrency(LAST.rbt12Calc);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>setStatus("Resumo copiado para a área de transferência.")).catch(()=>setStatus("Não foi possível copiar automaticamente. Resumo: "+t))}
 function quase(a,b,t){return Math.abs(a-b)<=t}
 function runSelfTests(){const f=[];const ok=(c,n)=>{if(!c)f.push(n)};
 ok(quase(fatorRNormal(227786,65000),28.5356,.01),"FatorR base");
@@ -247,8 +255,8 @@ ok(anexo3[0].rep.iss===.335&&anexo5[0].rep.iss===.14,"rep III/V f1");
 ok(anexo3[5].issPerc===0&&anexo5[5].issPerc===0,"6a faixa sem ISS");
 const s=document.getElementById("selfTestStatus");
 if(!f.length){s.innerText="Autoverificação aprovada ("+TABELAS_VERSAO+")";s.classList.add("ok")}else{s.innerText="Falhou: "+f.join("; ");s.classList.add("fail");console.error(f)}}
-function initFooterHub(){try{document.querySelectorAll('[data-copy]').forEach(function(btn){btn.addEventListener('click',function(){const el=document.getElementById(btn.getAttribute('data-copy'));const txt=el?(el.getAttribute('data-full')||el.innerText):'';const done=function(){const o=btn.innerText;btn.innerText='Copiado!';setTimeout(function(){btn.innerText=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){})}})});document.querySelectorAll('[data-reveal]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();const el=document.getElementById(link.getAttribute('data-reveal'));if(!el)return;const full=el.getAttribute('data-full');if(!full)return;if(!el.getAttribute('data-short'))el.setAttribute('data-short',el.innerText);el.innerText=(el.innerText===full)?el.getAttribute('data-short'):full})})}catch(e){}}
-window.onload=function(){const qs=getInputsQS();if(qs)applyInputs(qs);else{try{const sv=JSON.parse(localStorage.getItem("fatorR")||"null");if(sv)applyInputs(sv)}catch(e){}}validateMeses(document.getElementById("mesesAtividade"));toggleCamposEspeciais();initFooterHub();runSelfTests()};
+function initFooterHub(){try{document.querySelectorAll('[data-copy]').forEach(function(btn){btn.addEventListener('click',function(){const el=document.getElementById(btn.getAttribute('data-copy'));const txt=el?(el.getAttribute('data-full')||el.innerText):'';const done=function(){const o=btn.innerText;btn.innerText='Copiado!';setTimeout(function(){btn.innerText=o},1500)};const fail=function(){const o=btn.innerText;btn.innerText='Falha ao copiar';setTimeout(function(){btn.innerText=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fail)}else{fail()}})});document.querySelectorAll('[data-reveal]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();const el=document.getElementById(link.getAttribute('data-reveal'));if(!el)return;const full=el.getAttribute('data-full');if(!full)return;if(!el.getAttribute('data-short'))el.setAttribute('data-short',el.innerText);el.innerText=(el.innerText===full)?el.getAttribute('data-short'):full})})}catch(e){}}
+(function init(){const qs=getInputsQS();if(qs)applyInputs(qs);else{try{const sv=JSON.parse(localStorage.getItem("fatorR")||"null");if(sv)applyInputs(sv)}catch(e){}}toggleCamposEspeciais();initFooterHub();runSelfTests()})();
 </script>
 </body>
 </html>
